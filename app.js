@@ -1,6 +1,6 @@
 (function () {
   const list = document.getElementById("weekends-list");
-  const weekends = window.WEEKENDS || [];
+  let weekends = window.WEEKENDS || [];
   const settings = window.MHC_SETTINGS || {};
 
   const STATUTS = {
@@ -85,12 +85,77 @@
     watchImages(list);
   }
 
-  // Lit le nombre d'inscrits dans l'onglet "Compteur" publié du Google Sheet (format CSV).
-  async function readCount(url) {
+  // Télécharge un onglet publié du Google Sheet (format CSV), sans cache
+  async function fetchText(url) {
     const sep = url.includes("?") ? "&" : "?";
     const res = await fetch(url + sep + "t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const numbers = (await res.text()).match(/\d+/g);
+    return res.text();
+  }
+
+  // Lecture CSV : gère les guillemets, les virgules et les retours à la ligne dans une cellule
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // "Période " -> "periode" : les en-têtes de colonnes peuvent avoir accents et majuscules
+  const key = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const lines = (s) => (s || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+  // Onglet "Week-ends" du Google Sheet -> liste des week-ends du site (une ligne = un week-end)
+  function fromSheet(text) {
+    const [head, ...rows] = parseCSV(text);
+    if (!head) return [];
+    const cols = head.map(key);
+    return rows
+      .map((r) => Object.fromEntries(cols.map((c, i) => [c, (r[i] || "").trim()])))
+      .filter((r) => r.titre && key(r.statut || "") !== "masque")
+      .map((r) => {
+        const photo = r.photo && !/[/:]/.test(r.photo) ? "img/" + r.photo : r.photo;
+        const hasChalet = r.chalet || r.photo || r.airbnb || r.points;
+        return {
+          titre: r.titre,
+          tags: (r.tags || "").split(",").map((t) => t.trim()).filter(Boolean),
+          statut: key(r.statut || "") || "ouvert",
+          periode: r.periode,
+          lieu: r.lieu,
+          budget: r.budget,
+          accroche: r.accroche,
+          details: r.details,
+          chalet: hasChalet ? {
+            nom: r.chalet,
+            image: photo,
+            points: lines(r.points),
+            lien: r.airbnb,
+            lienTexte: /airbnb/i.test(r.airbnb || "") ? "Voir l'annonce Airbnb" : "Voir l'annonce",
+          } : null,
+          places: Number(r.places) || 0,
+          minimum: Number(r.minimum) || 0,
+          formulaire: r.formulaire,
+          inscrits: Number(r.inscrits) || 0,
+        };
+      });
+  }
+
+  // Lit le nombre d'inscrits dans l'onglet "Compteur" publié du Google Sheet (format CSV).
+  async function readCount(url) {
+    const numbers = (await fetchText(url)).match(/\d+/g);
     if (!numbers) throw new Error("aucun nombre trouvé");
     return Number(numbers[numbers.length - 1]);
   }
@@ -107,8 +172,21 @@
     render();
   }
 
-  render();
-  loadCounts();
+  // Les week-ends viennent du Google Sheet ; si la feuille ne répond pas, on affiche ceux de weekends.js
+  async function init() {
+    if (settings.feuille) {
+      list.innerHTML = `<p class="empty">Chargement des week-ends…</p>`;
+      try {
+        weekends = fromSheet(await fetchText(settings.feuille));
+      } catch (e) {
+        console.warn("Feuille des week-ends illisible, on utilise weekends.js :", e.message);
+      }
+    }
+    render();
+    loadCounts();
+  }
+
+  init();
 
   if (settings.instagram) document.getElementById("insta-link").href = settings.instagram;
   document.getElementById("last-update").textContent = settings.derniereMaj || "";

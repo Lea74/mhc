@@ -1,7 +1,12 @@
 /* ============================================================
    CONFIGURATION DES WEEK-ENDS MHC
    ------------------------------------------------------------
-   C'est le seul fichier à modifier pour ajouter / changer un week-end.
+   Les week-ends se gèrent dans le Google Sheet, onglet "Week-ends"
+   (lien dans MHC_SETTINGS.feuille, tout en bas de ce fichier).
+
+   La liste ci-dessous ne sert que DE SECOURS : elle s'affiche
+   seulement si la feuille Google ne répond pas.
+   ------------------------------------------------------------
    - Copie un bloc { ... } pour créer un nouveau week-end.
    - "formulaire" : le lien de ton Google Form d'inscription.
    - "compteur" : lien CSV de l'onglet "Compteur" publié du Google Sheet.
@@ -48,6 +53,8 @@ window.WEEKENDS = [
 
 /* Réglages généraux du site */
 window.MHC_SETTINGS = {
+  // Lien CSV de l'onglet "Week-ends" publié du Google Sheet ("" = utiliser la liste ci-dessus)
+  feuille: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSafJDZ6z8SwZUzymiS3a1OxBZgwqwjLNeyxwgKWIP9WuZa8DygmH9ZEeiBLP1P3A38KjMgWklXVEHm/pub?gid=1025757144&single=true&output=csv",
   instagram: "https://www.instagram.com/mhc_concept/",
   derniereMaj: "1 décembre 2026",
 };
