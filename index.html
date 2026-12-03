@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mountain House Club — week-ends montagne entre inconnus</title>
+  <meta name="description" content="Des week-ends de 2 à 3 jours dans les Alpes, en petit groupe, pour partager la montagne avec des inconnus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="container hero__inner">
+      <nav class="nav">
+        <a class="logo" href="#">
+          <img src="img/Logo.png" alt="Mountain House Club" width="98" height="54">
+        </a>
+        <a class="btn btn--ghost" href="#weekends">Les week-ends</a>
+      </nav>
+
+      <h1 class="hero__title">Partage un week-end<br>en montagne <span class="accent">avec<br>des inconnus</span></h1>
+
+      <div class="hero__bottom">
+        <p class="hero__tagline">La montagne pour ceux qui aiment la partager....</p>
+        <a class="btn btn--primary" href="#weekends">Voir les dates <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PROCHAINS WEEK-ENDS ===== -->
+    <section class="weekends" id="weekends">
+      <svg class="weekends__peaks" viewBox="0 0 1440 1064" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 1064 L0 760 L140 1064 Z" />
+        <path d="M640 1064 L1060 130 L1440 920 L1440 1064 Z" />
+      </svg>
+      <div class="container">
+        <h2 class="section-title">Les prochains week-ends</h2>
+        <p class="section-sub">Dès que le nombre d'inscrits est atteint le week-end est validé ! Frais partagés : chalet et repas !</p>
+        <div class="weekends__list" id="weekends-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== COMMENT ÇA MARCHE ===== -->
+    <section class="how">
+      <div class="container">
+        <h2 class="section-title section-title--light">Comment ça marche ?</h2>
+        <div class="how__grid">
+          <article class="step">
+            <span class="step__num">01</span>
+            <h3 class="step__title">Tu t'inscris</h3>
+            <p class="step__text">Un formulaire rapide : qui tu es, comment te joindre.</p>
+          </article>
+          <article class="step">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Le week-end se confirme</h3>
+            <p class="step__text">Dès que le minimum est atteint, c'est validé — pas avant.</p>
+          </article>
+          <article class="step">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Tu rejoins le groupe</h3>
+            <p class="step__text">Sur whatsapp tu auras les infos du chalet, de la rando ou des pistes, et de toute l'organisation entre nous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BANDEAU ===== -->
+    <div class="band">
+      <p>La montagne pour ceux qui aiment la partager....</p>
+    </div>
+
+    <!-- ===== MHC C'EST QUOI ===== -->
+    <section class="about">
+      <div class="container about__inner">
+        <div class="about__text">
+          <h2 class="section-title">MHC, c'est quoi ?</h2>
+          <p>Des week-ends de 2 à 3 jours dans les Alpes, en petit groupe (6 à 8 personnes) 🏔️</p>
+          <p>Tu peux venir seul·e, à deux ou avec un ami.</p>
+          <p>Un hébergement partagé dans un chalet, quelques activités proposées (randonnée, trail, ski, escalade, yoga, sauna…), des repas ensemble et surtout du temps libre pour profiter de la montagne et faire connaissance ⛰️</p>
+          <p class="about__highlight">L'objectif n'est pas de suivre un programme à la minute, mais de partager un week-end avec des personnes qui aiment les mêmes choses que toi 😍</p>
+          <a class="btn btn--primary btn--normal" id="insta-link" href="#" target="_blank" rel="noopener">Nous suivre sur insta <img class="btn__icon" src="img/insta.png" alt="" width="18" height="18"></a>
+        </div>
+        <figure class="about__photo">
+          <img src="img/groupe.webp" alt="Un groupe d'amis partage une fondue dans un chalet">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Mountain House Club — week-ends montagne entre inconnus, en petit groupe.</p>
+      <p>Dernière mise à jour : <span id="last-update"></span></p>
+    </div>
+  </footer>
+
+  <script src="weekends.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

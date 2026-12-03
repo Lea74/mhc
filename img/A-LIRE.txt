@@ -1,0 +1,15 @@
+Images du site :
+
+  hero.webp   -> la photo de fond du haut de page (chalet dans les alpages)
+  chalet.jpg  -> la photo du chalet dans la carte du week-end
+  Logo.png    -> le logo blanc du haut de page (exporté en x2, affiché à 98 px de large)
+  insta.png   -> l'icône du bouton "Nous suivre sur insta" (affichée à 18 px)
+  groupe.webp -> la photo de la fondue (section "MHC, c'est quoi ?"),
+                 déjà penchée, coins arrondis, fond transparent (l'ombre est ajoutée par le site)
+
+hero et groupe sont des versions allégées (WebP) pour que la page charge vite.
+Les originaux en pleine qualité sont dans le dossier MHC/originaux (non mis en ligne).
+
+Pour un nouveau week-end avec un autre chalet, ajoute sa photo ici
+et indique son nom dans weekends.js (champ chalet.image).
+Garde les photos légères : idéalement moins de 300 Ko chacune.
